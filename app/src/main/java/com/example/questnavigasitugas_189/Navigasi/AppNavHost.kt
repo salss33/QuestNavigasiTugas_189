@@ -45,3 +45,17 @@ fun AppNavHost(
                         popUpTo(Destinations.LANDING_PAGE) { inclusive = true }
                     }
                 },
+                onFormulirClicked = {
+                    navController.navigate(Destinations.FORMULIR)
+                }
+            )
+        }
+
+        composable(Destinations.FORMULIR) {
+            Text(
+                text = "Formulir Pendaftaran akan ada di sini.",
+                modifier = Modifier.fillMaxSize().wrapContentSize(Alignment.Center)
+            )
+        }
+    }
+}
