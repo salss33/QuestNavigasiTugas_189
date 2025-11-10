@@ -18,3 +18,14 @@ object Destinations {
     const val FORMULIR = "formulir"
 }
 
+@Composable
+fun AppNavHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController,
+    startDestination: String = Destinations.LANDING_PAGE
+) {
+    NavHost(
+        modifier = modifier,
+        navController = navController,
+        startDestination = startDestination
+    )
