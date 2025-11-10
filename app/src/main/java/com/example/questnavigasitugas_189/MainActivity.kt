@@ -33,4 +33,16 @@ fun AppNavHost(
     navController: NavHostController,
     startDestination: String = Destinations.LANDING_PAGE
 ) {
-   
+    NavHost(
+        modifier = modifier,
+        navController = navController,
+        startDestination = startDestination
+    ) {
+        composable(Destinations.LANDING_PAGE) {
+            CardListt(
+                onMasukClicked = {
+                    navController.navigate(Destinations.LIST_DAFTAR)
+                }
+            )
+        }
+
