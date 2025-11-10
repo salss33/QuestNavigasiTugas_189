@@ -34,4 +34,66 @@ import com.example.questnavigasitugas_189.ui.theme.SoftWhite
 fun ListPesertaScreen(
     onBerandaClicked: () -> Unit,
     onFormulirClicked: () -> Unit
-)
+) {
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 24.dp, bottom = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "List Daftar Peserta",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black
+                )
+            }
+        },
+
+        bottomBar = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                OutlinedButton(
+                    onClick = onBerandaClicked,
+                    modifier = Modifier
+                        // Hapus .weight(1f)
+                        .width(150.dp)
+                        .height(55.dp)
+                        .padding(end = 20.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = Color.Black
+                    ),
+                    border = BorderStroke(1.dp, Color.Gray),
+                    shape = RoundedCornerShape(8.dp)
+                ) {
+                    Text("Beranda")
+                }
+
+                OutlinedButton(
+                    onClick = onFormulirClicked,
+                    modifier = Modifier
+                        .width(150.dp)
+                        .height(55.dp)
+                        .padding(start = 20.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = Color.Black
+                    ),
+                    border = BorderStroke(1.dp, Color.Gray),
+                    shape = RoundedCornerShape(8.dp)
+                ) {
+                    Text("Formulir")
+                }
+            }
+        }
+    ) { paddingValues ->
+
