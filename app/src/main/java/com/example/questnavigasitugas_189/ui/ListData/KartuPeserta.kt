@@ -32,3 +32,29 @@ fun KartuPeserta(peserta: DataPeserta) {
         border = BorderStroke(1.dp, Color(0xFFC0C0C0)),
         shape = RoundedCornerShape(20.dp)
     ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+
+
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Column(modifier = Modifier.weight(1f)) {
+                    PesertaDataPair(label = "NAMA LENGKAP", value = peserta.namaLengkap)
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    PesertaDataPair(label = "JENIS KELAMIN", value = peserta.jenisKelamin)
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Column(modifier = Modifier.weight(1f)) {
+                    PesertaDataPair(label = "STATUS PERKAWINAN", value = peserta.statusPerkawinan)
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    PesertaDataPair(label = "ALAMAT", value = peserta.alamat)
+                }
+            }
+        }
+    }
+}
