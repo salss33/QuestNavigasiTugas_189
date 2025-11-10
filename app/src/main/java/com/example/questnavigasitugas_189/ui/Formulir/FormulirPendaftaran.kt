@@ -151,3 +151,61 @@ fun FormulirPendaftaranScreen(
                         )
                     }
 
+                    item {
+                        Spacer(Modifier.height(16.dp))
+                        // 4. INPUT ALAMAT
+                        FormulirTextField(
+                            label = "ALAMAT",
+                            placeholder = "Isikan alamat",
+                            value = alamat,
+                            onValueChange = { alamat = it }
+                        )
+                    }
+                }
+            }
+        }
+
+        FormulirBottomBar(
+            onKembaliClicked = onKembaliClicked,
+            onSubmitClicked = {
+                val data = FormulirData(
+                    namaLengkap = namaLengkap,
+                    jenisKelamin = jenisKelamin,
+                    statusPerkawinan = statusPerkawinan,
+                    alamat = alamat
+                )
+                submittedData = data
+                showDialog = true
+            },
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 65.dp)
+        )
+    }
+    if (showDialog && submittedData != null) {
+        DataBerhasilDisimpanDialog(
+            data = submittedData!!,
+            onDismiss = { dataDariDialog ->
+                // Tutup dialog
+                showDialog = false
+                submittedData = null
+
+                onSubmitClicked(dataDariDialog)
+            }
+        )
+    }
+}
+
+
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+fun FormulirTextField(label: String, placeholder: String, value: String, onValueChange: (String) -> Unit) {
+    Text(
+        text = label,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 14.sp,
+        color = Color.Black,
+        modifier = Modifier.padding(bottom = 8.dp)
+    )
+    
