@@ -59,4 +59,166 @@ data class FormulirData(
 fun FormulirPendaftaranScreen(
     onKembaliClicked: () -> Unit,
     onSubmitClicked: (data: FormulirData) -> Unit
-) 
+) {
+    // State untuk menyimpan data formulir
+    var namaLengkap by remember { mutableStateOf("") }
+    var jenisKelamin by remember { mutableStateOf("Laki-laki") }
+    var statusPerkawinan by remember { mutableStateOf("Pilih status kawin") }
+    var alamat by remember { mutableStateOf("") }
+
+    var showDialog by remember { mutableStateOf(false) }
+    var submittedData by remember { mutableStateOf<FormulirData?>(null) }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(SoftWhite)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 20.dp)
+                .padding(top = 24.dp, bottom = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "Formulir Pendaftaran",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.Black,
+                modifier = Modifier.padding(bottom = 16.dp) // Memberi jarak ke Card
+            )
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .padding(bottom = 16.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+                border = BorderStroke(1.dp, Color(0xFFE0E0E0)),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f) // Mengambil sisa ruang
+                        .padding(horizontal = 16.dp, vertical = 20.dp), // Padding di dalam area input
+                    contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp)
+                ) {
+                    item {
+                        // 1. INPUT NAMA LENGKAP
+                        FormulirTextField(
+                            label = "NAMA LENGKAP",
+                            placeholder = "Isikan nama lengkap",
+                            value = namaLengkap,
+                            onValueChange = { namaLengkap = it }
+                        )
+                    }
+
+                    item {
+                        Spacer(Modifier.height(16.dp))
+                        // 2. INPUT JENIS KELAMIN (Radio Button)
+                        Text(
+                            text = "JENIS KELAMIN",
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 14.sp,
+                            color = Color.Black,
+                            modifier = Modifier.padding(bottom = 8.dp)
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            JenisKelaminRadioButton(
+                                label = "Laki-laki",
+                                selected = jenisKelamin == "Laki-laki",
+                                onSelect = { jenisKelamin = "Laki-laki" }
+                            )
+                            JenisKelaminRadioButton(
+                                label = "Perempuan",
+                                selected = jenisKelamin == "Perempuan",
+                                onSelect = { jenisKelamin = "Perempuan" }
+                            )
+                        }
+                    }
+
+                    item {
+                        Spacer(Modifier.height(16.dp))
+                        // 3. INPUT STATUS PERKAWINAN (Dropdown)
+                        StatusPerkawinanDropdown(
+                            selectedStatus = statusPerkawinan,
+                            onStatusSelected = { statusPerkawinan = it }
+                        )
+                    }
+
+                    item {
+                        Spacer(Modifier.height(16.dp))
+                        // 4. INPUT ALAMAT
+                        FormulirTextField(
+                            label = "ALAMAT",
+                            placeholder = "Isikan alamat",
+                            value = alamat,
+                            onValueChange = { alamat = it }
+                        )
+                    }
+                }
+            }
+        }
+
+        FormulirBottomBar(
+            onKembaliClicked = onKembaliClicked,
+            onSubmitClicked = {
+                val data = FormulirData(
+                    namaLengkap = namaLengkap,
+                    jenisKelamin = jenisKelamin,
+                    statusPerkawinan = statusPerkawinan,
+                    alamat = alamat
+                )
+                submittedData = data
+                showDialog = true
+            },
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 65.dp)
+        )
+    }
+    if (showDialog && submittedData != null) {
+        DataBerhasilDisimpanDialog(
+            data = submittedData!!,
+            onDismiss = { dataDariDialog ->
+                // Tutup dialog
+                showDialog = false
+                submittedData = null
+
+                onSubmitClicked(dataDariDialog)
+            }
+        )
+    }
+}
+
+
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+fun FormulirTextField(label: String, placeholder: String, value: String, onValueChange: (String) -> Unit) {
+    Text(
+        text = label,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 14.sp,
+        color = Color.Black,
+        modifier = Modifier.padding(bottom = 8.dp)
+    )
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = { Text(placeholder, color = Color.Gray) },
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier.fillMaxWidth(),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = PurplePrimary,
+            unfocusedBorderColor = Color.LightGray,
+            focusedContainerColor = Color.White,
+            unfocusedContainerColor = Color.White,
+        )
+    )
+}
