@@ -15,9 +15,10 @@ data class FormulirData(
 
 class PesertaViewModel : ViewModel() {
     private val _daftarPeserta = mutableStateListOf(
-        FormulirData("Asroni Sukirman", "Laki-laki", "Cerai", "Sleman"),
-        FormulirData("Aprilia Kurnianti", "Perempuan", "Lajang", "Bantul"),
-        FormulirData("Haris Setyawan", "Laki-laki", "Kawin", "Jogja"),
+        FormulirData("Lisa", "Perempuan", "Janda", "Pondok Labu"),
+        FormulirData("Jihyo", "Perempuan", "Single Mom", "Bekasi"),
+        FormulirData("Dilan", "Laki-Laki", "Single Dad", "Bandung"),
+        FormulirData("Milea", "Perempuan", "Tunangan", "Jakarta"),
     )
     val daftarPeserta: SnapshotStateList<FormulirData>
         get() = _daftarPeserta
