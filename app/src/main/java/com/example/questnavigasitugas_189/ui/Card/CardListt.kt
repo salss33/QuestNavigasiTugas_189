@@ -97,3 +97,13 @@ fun CardListt(
         }
     }
 }
+
+@Preview(showBackground = true)
+@Composable
+fun CardListLandingScreenPreview() {
+
+    CardListt (onMasukClicked = {})
+
+}
+
+
