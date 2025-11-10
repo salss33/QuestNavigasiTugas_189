@@ -101,12 +101,12 @@ fun FormulirPendaftaranScreen(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f) // Mengambil sisa ruang
+                        .weight(1f)
                         .padding(horizontal = 16.dp, vertical = 20.dp), // Padding di dalam area input
                     contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp)
                 ) {
                     item {
-                        // 1. INPUT NAMA LENGKAP
+
                         FormulirTextField(
                             label = "NAMA LENGKAP",
                             placeholder = "Isikan nama lengkap",
@@ -117,7 +117,6 @@ fun FormulirPendaftaranScreen(
 
                     item {
                         Spacer(Modifier.height(16.dp))
-                        // 2. INPUT JENIS KELAMIN (Radio Button)
                         Text(
                             text = "JENIS KELAMIN",
                             fontWeight = FontWeight.SemiBold,
@@ -144,7 +143,7 @@ fun FormulirPendaftaranScreen(
 
                     item {
                         Spacer(Modifier.height(16.dp))
-                        // 3. INPUT STATUS PERKAWINAN (Dropdown)
+
                         StatusPerkawinanDropdown(
                             selectedStatus = statusPerkawinan,
                             onStatusSelected = { statusPerkawinan = it }
@@ -196,4 +195,102 @@ fun FormulirPendaftaranScreen(
     }
 }
 
+
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+fun FormulirTextField(label: String, placeholder: String, value: String, onValueChange: (String) -> Unit) {
+    Text(
+        text = label,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 14.sp,
+        color = Color.Black,
+        modifier = Modifier.padding(bottom = 8.dp)
+    )
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = { Text(placeholder, color = Color.Gray) },
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier.fillMaxWidth(),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = PurplePrimary,
+            unfocusedBorderColor = Color.LightGray,
+            focusedContainerColor = Color.White,
+            unfocusedContainerColor = Color.White,
+        )
+    )
+}
+
+@Composable
+fun JenisKelaminRadioButton(label: String, selected: Boolean, onSelect: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.clickable(onClick = onSelect)
+    ) {
+        RadioButton(
+            selected = selected,
+            onClick = onSelect,
+            colors = RadioButtonDefaults.colors(selectedColor = PurplePrimary)
+        )
+        Text(
+            text = label,
+            fontSize = 16.sp,
+            modifier = Modifier.padding(start = 4.dp)
+        )
+    }
+}
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+fun StatusPerkawinanDropdown(selectedStatus: String, onStatusSelected: (String) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val statusOptions = listOf( "Janda", "Single Mom", "Single Dad", "Tunangan")
+
+    Text(
+        text = "STATUS PERKAWINAN",
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 14.sp,
+        color = Color.Black,
+        modifier = Modifier.padding(bottom = 8.dp)
+    )
+
+
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = !expanded },
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        OutlinedTextField(
+            value = selectedStatus,
+            onValueChange = {},
+            readOnly = true,
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier.menuAnchor().fillMaxWidth(),
+            shape = RoundedCornerShape(8.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = PurplePrimary,
+                unfocusedBorderColor = Color.LightGray,
+                focusedContainerColor = Color.White,
+                unfocusedContainerColor = Color.White,
+            )
+        )
+
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            statusOptions.forEach { selectionOption ->
+                DropdownMenuItem(
+                    text = { Text(selectionOption) },
+                    onClick = {
+                        onStatusSelected(selectionOption)
+                        expanded = false
+                    },
+                    contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding
+                )
+            }
+        }
+    }
+}
 
