@@ -58,3 +58,23 @@ fun KartuPeserta(peserta: DataPeserta) {
         }
     }
 }
+
+@Composable
+fun PesertaDataPair(label: String, value: String) {
+    Column {
+        Text(
+            text = label,
+            fontSize = 19.sp,
+            fontWeight = FontWeight.Bold,
+            color = PurplePrimary,
+            modifier = Modifier.padding(bottom = 2.dp)
+        )
+        Text(
+            text = value,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Normal,
+            color = Color.Gray,
+            modifier = Modifier.padding(bottom = 4.dp)
+        )
+    }
+}
