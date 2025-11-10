@@ -208,4 +208,97 @@ fun FormulirTextField(label: String, placeholder: String, value: String, onValue
         color = Color.Black,
         modifier = Modifier.padding(bottom = 8.dp)
     )
-    
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = { Text(placeholder, color = Color.Gray) },
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier.fillMaxWidth(),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = PurplePrimary,
+            unfocusedBorderColor = Color.LightGray,
+            focusedContainerColor = Color.White,
+            unfocusedContainerColor = Color.White,
+        )
+    )
+}
+
+@Composable
+fun JenisKelaminRadioButton(label: String, selected: Boolean, onSelect: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.clickable(onClick = onSelect)
+    ) {
+        RadioButton(
+            selected = selected,
+            onClick = onSelect,
+            colors = RadioButtonDefaults.colors(selectedColor = PurplePrimary)
+        )
+        Text(
+            text = label,
+            fontSize = 16.sp,
+            modifier = Modifier.padding(start = 4.dp)
+        )
+    }
+}
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+fun StatusPerkawinanDropdown(selectedStatus: String, onStatusSelected: (String) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val statusOptions = listOf( "Janda", "Single Mom", "Single Dad", "Tunangan")
+
+    Text(
+        text = "STATUS PERKAWINAN",
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 14.sp,
+        color = Color.Black,
+        modifier = Modifier.padding(bottom = 8.dp)
+    )
+
+    // Exposed Dropdown Menu Box
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = !expanded },
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        OutlinedTextField(
+            value = selectedStatus,
+            onValueChange = {},
+            readOnly = true,
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier.menuAnchor().fillMaxWidth(),
+            shape = RoundedCornerShape(8.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = PurplePrimary,
+                unfocusedBorderColor = Color.LightGray,
+                focusedContainerColor = Color.White,
+                unfocusedContainerColor = Color.White,
+            )
+        )
+
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            statusOptions.forEach { selectionOption ->
+                DropdownMenuItem(
+                    text = { Text(selectionOption) },
+                    onClick = {
+                        onStatusSelected(selectionOption)
+                        expanded = false
+                    },
+                    contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding
+                )
+            }
+        }
+    }
+}
+
+
+@Composable
+fun FormulirBottomBar(
+    onKembaliClicked: () -> Unit,
+    onSubmitClicked: () -> Unit,
+    modifier: Modifier = Modifier
+) 
