@@ -53,3 +53,10 @@ data class FormulirData(
     val statusPerkawinan: String,
     val alamat: String
 )
+
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+fun FormulirPendaftaranScreen(
+    onKembaliClicked: () -> Unit,
+    onSubmitClicked: (data: FormulirData) -> Unit
+) 
