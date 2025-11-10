@@ -151,18 +151,3 @@ fun FormulirPendaftaranScreen(
                         )
                     }
 
-                    item {
-                        Spacer(Modifier.height(16.dp))
-                        // 4. INPUT ALAMAT
-                        FormulirTextField(
-                            label = "ALAMAT",
-                            placeholder = "Isikan alamat",
-                            value = alamat,
-                            onValueChange = { alamat = it }
-                        )
-                    }
-                }
-            }
-        }
-
-      
