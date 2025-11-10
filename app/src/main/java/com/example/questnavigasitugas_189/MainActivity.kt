@@ -26,3 +26,11 @@ object Destinations {
     const val LIST_DAFTAR = "list_daftar"
     const val FORMULIR = "formulir"
 }
+
+@Composable
+fun AppNavHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController,
+    startDestination: String = Destinations.LANDING_PAGE
+) {
+   
