@@ -60,3 +60,17 @@ fun AppNavHost(
             )
         }
 
+
+        composable(Destinations.FORMULIR) {
+            FormulirPendaftaranScreen (
+                onKembaliClicked = {
+                    navController.popBackStack()
+                },
+                onSubmitClicked = { data: FormulirData ->
+                    navController.popBackStack()
+                    println("Data baru disubmit: ${data.namaLengkap}")
+                }
+            )
+        }
+    }
+}
