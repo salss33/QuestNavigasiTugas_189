@@ -28,4 +28,20 @@ fun AppNavHost(
         modifier = modifier,
         navController = navController,
         startDestination = startDestination
-    )
+    ) {
+        // Rute 1: Landing Page
+        composable(Destinations.LANDING_PAGE) {
+            CardListt (
+                onMasukClicked = {
+                    navController.navigate(Destinations.LIST_DAFTAR)
+                }
+            )
+        }
+
+        composable(Destinations.LIST_DAFTAR) {
+            ListPesertaScreen (
+                onBerandaClicked = {
+                    navController.navigate(Destinations.LANDING_PAGE) {
+                        popUpTo(Destinations.LANDING_PAGE) { inclusive = true }
+                    }
+                },
