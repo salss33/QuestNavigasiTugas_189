@@ -46,3 +46,17 @@ fun AppNavHost(
             )
         }
 
+
+        composable(Destinations.LIST_DAFTAR) {
+            ListPesertaScreen (
+                onBerandaClicked = {
+                    navController.navigate(Destinations.LANDING_PAGE) {
+                        popUpTo(Destinations.LANDING_PAGE) { inclusive = true }
+                    }
+                },
+                onFormulirClicked = {
+                    navController.navigate(Destinations.FORMULIR)
+                }
+            )
+        }
+
